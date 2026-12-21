@@ -22,14 +22,14 @@
 
 | | |
 |:--|:--|
-| 📦 **内容** | 云顶之弈客户端配置参考预设，共 **3** 个文件：`TFTConfig/{game.cfg, input.ini, PersistedSettings.json}` |
+| 📦 **内容** | 云顶之弈客户端配置参考预设，共 **3** 个配置文件：`TFTConfig/{game.cfg, input.ini, PersistedSettings.json}` |
 | 🗜️ **体积** | 约 **66 KB**（67,282 字节） |
 | 🗂️ **格式** | Unreal 引擎风格客户端配置：`.cfg`（图形/镜头参数）· `.ini`（按键绑定）· `.json`（持久化设置快照） |
 | 🔗 **在主仓库中** | git submodule，挂载路径 `public/GameConfig` |
 
 > [!NOTE]
 > 本仓库是 [xiangye277/TFT-Hextech-Helper-Ai](https://github.com/xiangye277/TFT-Hextech-Helper-Ai) 的 `public/GameConfig` 目录独立版本化仓库，在主仓库中以 git submodule 固定到具体提交。
-> 主程序源码未直接读取该目录；它作为客户端配置参考预设随主仓库保留。
+> `TFTConfig/` 是随应用分发的参考预设，不是个人配置的备份目录。
 
 ---
 
@@ -57,6 +57,19 @@
 - 主程序通过 `TftWindowLocator` 在运行时把游戏客户区调整为 `1280×720`；对局结束后由 `EndState` 恢复窗口大小，不依赖本目录的配置文件。
 - 本目录在打包时会被 `electron-builder.yml` 作为 `public/GameConfig` 复制到应用资源目录（`resources/GameConfig`），保持与主仓库一致的路径布局。
 
+### 🛡️ M1.1 · 区分预设与个人备份
+
+| 位置 | 用途 | 是否随本仓提交 |
+|:--|:--|:--:|
+| `TFTConfig/` | 版本化的参考预设 | 是 |
+| `TFTUserConfig/` | 开发环境下的本机备份 | 否 |
+| 应用用户目录的 `TFTConfigBackup/` | 备份位置不可写时的后备目录 | 否 |
+
+在主仓根目录运行 `node scripts/verify-project.mjs source`，核对子模块提交并检查 `TFTConfig/game.cfg` 非空。该检查不会启动客户端，不覆盖用户设置，也不等于备份恢复测试。
+
+> [!CAUTION]
+> 本库忽略 `TFTUserConfig/`、`UserConfig/` 和 `TempConfig/`。请勿强制提交本机存档。Git 忽略规则不等于安装包排除规则，打包前请使用干净检出。参见[备份路径实现](https://github.com/xiangye277/TFT-Hextech-Helper-Ai/blob/736c109eba67131211e80c560b21789ce624a7b7/src-backend/utils/GameConfigHelper.ts)与[源文件检查](https://github.com/xiangye277/TFT-Hextech-Helper-Ai/blob/736c109eba67131211e80c560b21789ce624a7b7/scripts/verify-project.mjs)。
+
 ---
 
 ## <a id="license"></a>⚖️ 许可与权利
@@ -75,7 +88,7 @@
 | 🗃️ [TFT-Hextech-Helper-Ai-TFTInfo](https://github.com/xiangye277/TFT-Hextech-Helper-Ai-TFTInfo) | `public/TFTInfo` 原始数据子模块 |
 | 🎨 [TFT-Hextech-Helper-Ai-Resources](https://github.com/xiangye277/TFT-Hextech-Helper-Ai-Resources) | `public/resources` 模板、tessdata、阵容素材子模块 |
 | ⚙️ **TFT-Hextech-Helper-Ai-GameConfig** | 本仓库：`public/GameConfig` 客户端配置参考预设子模块 |
-| 📊 [tft-hextech-helper-analysis](https://github.com/xiangye277/tft-hextech-helper-analysis) | 源码分析、报告与开发基础设施 |
+| 🧪 [主仓开发与验收](https://github.com/xiangye277/TFT-Hextech-Helper-Ai/blob/main/docs/DEVELOPMENT.md) | 子模块检出、构建与离线回归 |
 
 ---
 
